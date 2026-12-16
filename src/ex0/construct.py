@@ -27,7 +27,7 @@ def show_sealed() -> None:
     )
     print()
 
-    print("Reagent installation path: ")
+    print("Reagent installation path:")
     print(site.getsitepackages()[0])
 
 
