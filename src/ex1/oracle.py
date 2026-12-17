@@ -65,17 +65,18 @@ def print_config(config: Config) -> None:
 
 def print_missing(config: Config) -> None:
     missing = [key for key, value in config.items() if value is None]
+    if not missing:
+        return
 
     mode = config["MATRIX_MODE"] or "development"
-    if missing:
-        if mode == "production":
-            print(
-                "ERROR: Missing configuration in production: "
-                f"{', '.join(missing)}",
-            )
-        else:
-            print(f"WARNING: Missing configuration: {', '.join(missing)}")
-        print()
+    if mode == "production":
+        print(
+            "ERROR: Missing configuration in production: "
+            f"{', '.join(missing)}",
+        )
+    else:
+        print(f"WARNING: Missing configuration: {', '.join(missing)}")
+    print()
 
 
 def print_security_check(config: Config, overrides: list[str]) -> None:
