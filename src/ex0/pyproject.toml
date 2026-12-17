@@ -5,7 +5,7 @@ description = ""
 authors = [
     {name = "nojishin",email = "154789190+nojishin@users.noreply.github.com"}
 ]
-requires-python = ">=3.12"
+requires-python = ">=3.15"
 dependencies = [
     "pandas (>=3.1.2,<4.0.0)",
     "numpy (>=2.5.5,<3.0.0)"
