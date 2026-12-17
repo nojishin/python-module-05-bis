@@ -101,6 +101,9 @@ def main() -> None:
     if overrides:
         msg += f" (from environment: {', '.join(overrides)})"
     print(msg)
+    print()
+
+    print("The Oracle sees all configurations.")
 
 
 if __name__ == "__main__":
