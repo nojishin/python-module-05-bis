@@ -29,7 +29,7 @@ def load_config() -> tuple[Config, list[str]]:
 
 def has_no_hardcoded_secret(api_key: str | None) -> bool | None:
     if api_key is None:
-        return True
+        return None
     try:
         with open(__file__) as f:
             return api_key not in f.read()
