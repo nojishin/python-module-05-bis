@@ -11,6 +11,8 @@ CONFIG_KEYS = (
     "ZION_ENDPOINT",
 )
 
+GITIGNORE_PATH = os.path.join(os.path.dirname(__file__), ".gitignore")
+
 
 def has_no_hardcoded_secret(api_key: str | None) -> bool | None:
     if api_key is None:
@@ -18,6 +20,15 @@ def has_no_hardcoded_secret(api_key: str | None) -> bool | None:
     try:
         with open(__file__) as f:
             return api_key not in f.read()
+    except (OSError, UnicodeDecodeError) as e:
+        print(f"Error: {e}", file=sys.stderr)
+        return None
+
+
+def is_env_ignored() -> bool | None:
+    try:
+        with open(GITIGNORE_PATH) as f:
+            return any(line.strip() in (".env", ".env*") for line in f)
     except (OSError, UnicodeDecodeError) as e:
         print(f"Error: {e}", file=sys.stderr)
         return None
@@ -77,6 +88,14 @@ def main() -> None:
         print("[OK] No hardcoded secrets detected")
     else:
         print("[WARN] Hardcoded secret detected in source code")
+
+    result = is_env_ignored()
+    if result is None:
+        print("[WARN] Could not verify .gitignore")
+    elif result:
+        print("[OK] .env file properly ignored by git")
+    else:
+        print("[WARN] .env file is not listed in .gitignore")
 
     msg = "[OK] Production overrides available"
     if overrides:
