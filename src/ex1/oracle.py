@@ -55,7 +55,7 @@ def print_config(config: Config) -> None:
     )
     print(f"Database: {msg}")
     print(f"API Access: {'Authenticated' if config['API_KEY'] else 'not set'}")
-    print(f"Log Level: {config['LOG_LEVEL'] or 'not set'}")
+    print(f"Log Level: {config['LOG_LEVEL'] or 'INFO (default)'}")
     print(
         "Remote Network: "
         f"{'Online' if config['ZION_ENDPOINT'] else 'Offline'}",
