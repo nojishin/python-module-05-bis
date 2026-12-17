@@ -13,6 +13,9 @@ ignore = [
     "INP001", # exercise dirs are standalone scripts, no __init__.py
     "S311", # subject requires random; no security use
     "PTH123", # subject allows only open(); pathlib is not authorized
+    "PTH118", # pathlib is not authorized; use os.path.join
+    "PTH120", # pathlib is not authorized; use os.path.dirname
+    "PTH119", # pathlib is not authorized; use os.path.basename
 ]
 unfixable = [
     "F401", # unused import

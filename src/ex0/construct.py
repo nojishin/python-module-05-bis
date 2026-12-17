@@ -13,8 +13,7 @@ def show_sealed() -> None:
     print()
 
     print(f"Current Python: {sys.executable}")
-    # PTH119: pathlib not authorized
-    name = os.path.basename(sys.prefix)  # noqa: PTH119
+    name = os.path.basename(sys.prefix)
     print(f"Virtual Environment: {name}")
     print(f"Environment Path: {sys.prefix}")
     print()
