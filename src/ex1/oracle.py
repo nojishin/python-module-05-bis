@@ -14,6 +14,18 @@ CONFIG_KEYS = (
 GITIGNORE_PATH = os.path.join(os.path.dirname(__file__), ".gitignore")
 
 
+def load_config() -> tuple[dict[str, str | None], list[str]]:
+    load_dotenv()
+    config: dict[str, str | None] = {}
+    missing: list[str] = []
+    for key in CONFIG_KEYS:
+        value = os.getenv(key)
+        config[key] = value
+        if value is None:
+            missing.append(key)
+    return config, missing
+
+
 def has_no_hardcoded_secret(api_key: str | None) -> bool | None:
     if api_key is None:
         return True
@@ -41,14 +53,7 @@ def get_env_overrides() -> list[str]:
 def main() -> None:
 
     overrides = get_env_overrides()
-    load_dotenv()
-    config: dict[str, str | None] = {}
-    missing: list[str] = []
-    for key in CONFIG_KEYS:
-        value = os.getenv(key)
-        config[key] = value
-        if value is None:
-            missing.append(key)
+    config, missing = load_config()
 
     print()
     print("ORACLE STATUS: Consulting the configuration...")
