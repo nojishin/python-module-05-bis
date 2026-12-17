@@ -13,17 +13,18 @@ CONFIG_KEYS = (
 
 GITIGNORE_PATH = os.path.join(os.path.dirname(__file__), ".gitignore")
 
+Config = dict[str, str | None]
 
-def load_config() -> tuple[dict[str, str | None], list[str]]:
+
+def get_env_overrides() -> list[str]:
+    return [key for key in CONFIG_KEYS if key in os.environ]
+
+
+def load_config() -> tuple[Config, list[str]]:
+    overrides = get_env_overrides()  # must run before load_dotenv()
     load_dotenv()
-    config: dict[str, str | None] = {}
-    missing: list[str] = []
-    for key in CONFIG_KEYS:
-        value = os.getenv(key)
-        config[key] = value
-        if value is None:
-            missing.append(key)
-    return config, missing
+    config: Config = {key: os.getenv(key) for key in CONFIG_KEYS}
+    return config, overrides
 
 
 def has_no_hardcoded_secret(api_key: str | None) -> bool | None:
@@ -46,19 +47,7 @@ def is_env_ignored() -> bool | None:
         return None
 
 
-def get_env_overrides() -> list[str]:
-    return [key for key in CONFIG_KEYS if key in os.environ]
-
-
-def main() -> None:
-
-    overrides = get_env_overrides()
-    config, missing = load_config()
-
-    print()
-    print("ORACLE STATUS: Consulting the configuration...")
-    print()
-
+def print_config(config: Config) -> None:
     print("Configuration loaded:")
     print(f"Mode: {config['MATRIX_MODE'] or 'development (default)'}")
     msg = (
@@ -73,8 +62,11 @@ def main() -> None:
     )
     print()
 
+
+def print_missing(config: Config) -> None:
+    missing = [key for key, value in config.items() if value is None]
+
     mode = config["MATRIX_MODE"] or "development"
-    api_key = config["API_KEY"]
     if missing:
         if mode == "production":
             print(
@@ -84,6 +76,10 @@ def main() -> None:
         else:
             print(f"WARNING: Missing configuration: {', '.join(missing)}")
         print()
+
+
+def print_security_check(config: Config, overrides: list[str]) -> None:
+    api_key = config["API_KEY"]
 
     print("Configuration security check:")
     result = has_no_hardcoded_secret(api_key)
@@ -107,6 +103,18 @@ def main() -> None:
         msg += f" (from environment: {', '.join(overrides)})"
     print(msg)
     print()
+
+
+def main() -> None:
+    config, overrides = load_config()
+
+    print("\nORACLE STATUS: Consulting the configuration...\n")
+
+    print_config(config)
+
+    print_missing(config)
+
+    print_security_check(config, overrides)
 
     print("The Oracle sees all configurations.")
 
