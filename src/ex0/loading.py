@@ -45,10 +45,11 @@ def main() -> None:
         print(f"Missing reagents: {', '.join(missing)}")
         print(
             "Install them with pip:",
-            "pip install -r ex0/requirements.txt",
+            "  pip install -r ex0/requirements.txt",
             "Or with Poetry:",
-            "poetry install",
-            "poetry run python ex0/loading.py",
+            "  cd ex0",
+            "  poetry install",
+            "  poetry run python loading.py",
             sep="\n",
         )
     else:
