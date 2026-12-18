@@ -50,10 +50,13 @@ def is_env_ignored() -> bool | None:
 def print_config(config: Config) -> None:
     print("Configuration loaded:")
     print(f"Mode: {config['MATRIX_MODE'] or 'development (default)'}")
-    msg = (
-        "Connected to local instance" if config["DATABASE_URL"] else "not set"
-    )
-    print(f"Database: {msg}")
+    if not config["DATABASE_URL"]:
+        database = "not set"
+    elif config["MATRIX_MODE"] == "production":
+        database = "Connected to production instance"
+    else:
+        database = "Connected to local instance"
+    print(f"Database: {database}")
     print(f"API Access: {'Authenticated' if config['API_KEY'] else 'not set'}")
     print(f"Log Level: {config['LOG_LEVEL'] or 'INFO (default)'}")
     print(
