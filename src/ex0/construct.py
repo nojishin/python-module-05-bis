@@ -46,6 +46,10 @@ def show_open() -> None:
     )
     print()
 
+    print("Reagent installation path:")
+    print(site.getsitepackages()[0])
+    print()
+
     print(
         "To seal the laboratory, run:",
         "python3 -m venv lab_env",
